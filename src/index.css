@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #0a0d14; --color-paper: #f2f4f6; --color-leaf: #7650ff;
+  --color-gold: #ffc94a; --color-line: #e4e7eb;
+}
+body { @apply bg-paper text-ink font-sans antialiased min-h-screen; }
+h1, h2 { letter-spacing: -0.02em; }
+@layer components {
+  .panel { @apply rounded-3xl border border-line bg-white p-5 sm:p-6; }
+  .input { @apply w-full rounded-2xl border border-line bg-white px-4 py-3 transition focus:border-leaf focus:outline-4 focus:outline-leaf/15; }
+  .btn { @apply inline-block rounded-full bg-ink px-6 py-3 font-medium text-white transition hover:bg-leaf disabled:opacity-40 disabled:hover:bg-ink; }
+}
+main button.underline { @apply rounded-full bg-paper px-4 py-2 text-sm font-medium no-underline transition hover:bg-line disabled:opacity-40; }
+button.border-red-700 { @apply rounded-full py-2 transition hover:bg-red-50; }
+button { @apply cursor-pointer disabled:cursor-default; }
+input[type="file"] { @apply mt-2 text-sm text-gray-500; }
+input[type="file"]::file-selector-button { @apply mr-3 cursor-pointer rounded-full border-0 bg-paper px-4 py-2 font-medium text-ink; }
+.enter { animation: enter .35s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+:focus-visible { @apply outline-3 outline-offset-2 outline-leaf; }
+input, select { font-size: 16px; }
+.wallet { @apply rounded-3xl bg-linear-to-br from-leaf to-[#3b1fa8] p-6 text-white shadow-xl shadow-leaf/25; }
